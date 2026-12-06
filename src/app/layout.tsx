@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
@@ -66,6 +67,17 @@ export default function RootLayout({
     >
       <body className="bg-obsidian-950 text-alabaster font-sans antialiased">
         <SmoothScroll>{children}</SmoothScroll>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NB93TCFF"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
