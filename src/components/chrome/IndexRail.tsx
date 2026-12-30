@@ -27,7 +27,7 @@ export function IndexRail({
   return (
     <aside
       aria-label="Primary dossier index"
-      className="sticky top-0 hidden h-screen w-[238px] shrink-0 flex-col justify-between border-r border-ink/20 bg-paper lg:flex xl:w-[258px]"
+      className="fixed inset-y-0 left-0 z-30 hidden h-screen w-[238px] flex-col justify-between border-r border-ink/20 bg-paper lg:flex xl:w-[258px]"
     >
       {/* Continuous vertical scroll progress hairline along right border */}
       <div

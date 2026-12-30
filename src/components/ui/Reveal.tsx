@@ -13,41 +13,78 @@ interface RevealProps {
 export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
   const { reduceMotion } = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Default visible so SSR, first paint, and restricted iframe contexts never stay ghosted.
+  const [revealState, setRevealState] = useState<"visible" | "hidden">("visible");
 
   useEffect(() => {
     if (reduceMotion) {
-      setVisible(true);
+      setRevealState("visible");
       return;
     }
 
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+    if (!node) return;
+
+    const rect = node.getBoundingClientRect();
+    // Only defer elements strictly below the current viewport fold.
+    if (rect.top <= window.innerHeight * 0.96) {
+      setRevealState("visible");
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -28px 0px" }
-    );
+    setRevealState("hidden");
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    let done = false;
+    let observer: IntersectionObserver | null = null;
+
+    const cleanup = () => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      window.removeEventListener("scroll", checkInView);
+      window.removeEventListener("resize", checkInView);
+    };
+
+    const show = () => {
+      if (done) return;
+      done = true;
+      setRevealState("visible");
+      cleanup();
+    };
+
+    const checkInView = () => {
+      const top = node.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.98) {
+        show();
+      }
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+              show();
+              break;
+            }
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(node);
+    }
+
+    window.addEventListener("scroll", checkInView, { passive: true });
+    window.addEventListener("resize", checkInView, { passive: true });
+
+    return cleanup;
   }, [reduceMotion]);
 
   return (
     <div
       ref={ref}
-      data-visible={reduceMotion || visible ? "true" : "false"}
+      data-reveal={reduceMotion ? "visible" : revealState}
       style={
         !reduceMotion && delayMs > 0
           ? { transitionDelay: `${delayMs}ms` }

@@ -189,6 +189,7 @@ export function PortfolioShell() {
         onNavigate={handleNavigate}
         onOpenSearch={() => setSearchOpen(true)}
       />
+      <div aria-hidden="true" className="h-[88px] lg:hidden" />
 
       <div className="flex w-full">
         <IndexRail
@@ -198,11 +199,11 @@ export function PortfolioShell() {
           onOpenSearch={() => setSearchOpen(true)}
         />
 
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 lg:pl-[238px] xl:pl-[258px]">
           {/* Desktop sticky telemetry header bar */}
           <div
             aria-hidden="true"
-            className="sticky top-0 z-30 hidden items-center justify-between border-b border-ink/20 bg-paper/95 px-8 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted lg:flex lg:px-12"
+            className="sticky top-0 z-20 hidden items-center justify-between border-b border-ink/20 bg-paper/95 px-8 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted lg:flex lg:px-12"
           >
             <span className="flex items-center gap-3">
               <span className="text-pine font-semibold tabular-nums">

@@ -43,8 +43,6 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   min-height: 100svh;
-  /* Preserve position: sticky on desktop left rail */
-  overflow-x: clip;
 }
 
 ::selection {
@@ -106,31 +104,29 @@ body {
   animation: heroFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Scroll-triggered dossier reveal (transform + opacity only) */
+/* Scroll-triggered dossier reveal (transform + opacity only, visible by default) */
 .dossier-reveal {
-  opacity: 0.01;
-  transform: translate3d(0, 26px, 0);
-  transition:
-    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.dossier-reveal[data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  will-change: auto;
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Self-drawing hairline rule */
+.dossier-reveal[data-reveal="hidden"] {
+  opacity: 0.01;
+  transform: translate3d(0, 24px, 0);
+}
+
+/* Self-drawing hairline rule (fully drawn by default) */
 .draw-rule {
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scaleX(1);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.draw-rule[data-visible="true"] {
-  transform: scaleX(1);
+.draw-rule[data-reveal="hidden"] {
+  transform: scaleX(0);
 }
 
 /* Tab panel switch transition */
@@ -353,6 +349,7 @@ html[data-reduce-motion="true"] *::after {
 }
 
 html[data-reduce-motion="true"] .dossier-reveal,
+html[data-reduce-motion="true"] .dossier-reveal[data-reveal="hidden"],
 html[data-reduce-motion="true"] .curtain-line,
 html[data-reduce-motion="true"] .hero-fade-up,
 html[data-reduce-motion="true"] .panel-fade,
@@ -364,7 +361,8 @@ html[data-reduce-motion="true"] .backdrop-fade {
   will-change: auto !important;
 }
 
-html[data-reduce-motion="true"] .draw-rule {
+html[data-reduce-motion="true"] .draw-rule,
+html[data-reduce-motion="true"] .draw-rule[data-reveal="hidden"] {
   transform: scaleX(1) !important;
 }
 
@@ -393,6 +391,7 @@ html[data-reduce-motion="true"] .packet-y {
   }
 
   html:not([data-reduce-motion="false"]) .dossier-reveal,
+  html:not([data-reduce-motion="false"]) .dossier-reveal[data-reveal="hidden"],
   html:not([data-reduce-motion="false"]) .curtain-line,
   html:not([data-reduce-motion="false"]) .hero-fade-up,
   html:not([data-reduce-motion="false"]) .panel-fade,
@@ -404,7 +403,8 @@ html[data-reduce-motion="true"] .packet-y {
     will-change: auto !important;
   }
 
-  html:not([data-reduce-motion="false"]) .draw-rule {
+  html:not([data-reduce-motion="false"]) .draw-rule,
+  html:not([data-reduce-motion="false"]) .draw-rule[data-reveal="hidden"] {
     transform: scaleX(1) !important;
   }
 

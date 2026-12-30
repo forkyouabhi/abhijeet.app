@@ -21,7 +21,7 @@ export function MobileTopBar({
   const { reduceMotion, toggleReduceMotion } = useMotionPreference();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/20 bg-paper lg:hidden">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/20 bg-paper lg:hidden">
       {/* Row 1: Identity & utility controls */}
       <div className="flex items-center justify-between gap-2 px-4 py-2.5">
         <button

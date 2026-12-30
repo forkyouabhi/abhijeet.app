@@ -12,35 +12,71 @@ interface DrawRuleProps {
 export function DrawRule({ className, tone = "ink" }: DrawRuleProps) {
   const { reduceMotion } = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Default fully drawn so SSR and restricted iframe contexts always render full hairlines.
+  const [revealState, setRevealState] = useState<"visible" | "hidden">("visible");
 
   useEffect(() => {
     if (reduceMotion) {
-      setVisible(true);
+      setRevealState("visible");
       return;
     }
 
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+    if (!node) return;
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.96) {
+      setRevealState("visible");
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.2 }
-    );
+    setRevealState("hidden");
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    let done = false;
+    let observer: IntersectionObserver | null = null;
+
+    const cleanup = () => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      window.removeEventListener("scroll", checkInView);
+      window.removeEventListener("resize", checkInView);
+    };
+
+    const show = () => {
+      if (done) return;
+      done = true;
+      setRevealState("visible");
+      cleanup();
+    };
+
+    const checkInView = () => {
+      const top = node.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.98) {
+        show();
+      }
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+              show();
+              break;
+            }
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(node);
+    }
+
+    window.addEventListener("scroll", checkInView, { passive: true });
+    window.addEventListener("resize", checkInView, { passive: true });
+
+    return cleanup;
   }, [reduceMotion]);
 
   const bgClass =
@@ -50,7 +86,7 @@ export function DrawRule({ className, tone = "ink" }: DrawRuleProps) {
     <div
       ref={ref}
       aria-hidden="true"
-      data-visible={reduceMotion || visible ? "true" : "false"}
+      data-reveal={reduceMotion ? "visible" : revealState}
       className={cn("draw-rule h-px w-full", bgClass, className)}
     />
   );
