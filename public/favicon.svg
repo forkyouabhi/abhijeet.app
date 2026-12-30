@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#090A0D" />
-  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#C89D5C" stroke-opacity="0.45" stroke-width="4" />
-  <text x="256" y="328" font-family="Georgia, 'Times New Roman', serif" font-weight="400" font-size="230" fill="#F4F1EA" text-anchor="middle" letter-spacing="-6">
-    A<tspan font-style="italic" fill="#C89D5C">S</tspan>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#F2F4F2" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#0F1513" stroke-width="2" />
+  <rect x="45" y="10" width="9" height="9" fill="#0B6E4F" />
+  <rect x="45" y="21" width="9" height="4" fill="#C46A08" />
+  <text
+    x="28"
+    y="45"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="400"
+    font-style="italic"
+    font-size="30"
+    fill="#0F1513"
+    text-anchor="middle"
+    letter-spacing="-1"
+  >
+    AS
   </text>
 </svg>

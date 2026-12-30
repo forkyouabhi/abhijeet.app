@@ -1,55 +1,57 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
+import { MotionPreferenceProvider } from "@/components/providers/MotionPreferenceProvider";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Abhijeet Singh — Full-Stack Developer & Business Technology Engineer",
+  title: "Abhijeet Singh — Systems Dossier · abhijeet.app",
   description:
-    "Full-stack developer and automation engineer shipping production systems across PCL Construction, NWMO, Loblaw Companies Limited, and AI-native platforms like Spot2Go.",
+    "Curated systems-dossier portfolio of Abhijeet Singh: Kanto SaaS (usekanto.tech), enterprise IT automation at PCL Constructors and NWMO, and Python/SQLAlchemy middleware at Loblaw.",
   authors: [{ name: "Abhijeet Singh" }],
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Abhijeet Singh — Systems & Automation Engineer",
+    title: "Abhijeet Singh — Systems Dossier",
     description:
-      "Production systems across enterprise IT infrastructure, federally regulated environments, national retail supply chains, and AI-native products.",
+      "Curated production systems and redacted case studies across Kanto (usekanto.tech), PCL Constructors, NWMO, and Loblaw Companies Limited.",
     type: "website",
     url: "https://abhijeet.app",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhijeet Singh — Systems & Automation Engineer",
+    title: "Abhijeet Singh — Systems Dossier",
     description:
-      "PCL Construction · ex-NWMO · ex-Loblaw · Founder of Spot2Go.",
+      "Kanto · PCL Constructors · NWMO · Loblaw · Lakehead CS.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090A0D",
+  themeColor: "#f2f4f2",
   width: "device-width",
   initialScale: 1,
 };
@@ -62,7 +64,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${instrumentSerif.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
     >
       <head>
         <script
@@ -79,8 +82,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-obsidian-950 text-alabaster font-sans antialiased">
-        <SmoothScroll>{children}</SmoothScroll>
+      <body className="bg-paper text-ink font-sans antialiased">
+        <MotionPreferenceProvider>{children}</MotionPreferenceProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

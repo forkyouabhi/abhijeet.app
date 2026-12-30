@@ -1,466 +1,585 @@
-export interface ExperienceMetric {
-  value: string;
-  label: string;
-}
+export type WorkCategory = "All" | "Product" | "Backend" | "Infra" | "Archive";
 
-export interface ExperienceItem {
-  id: string;
-  index: string;
-  role: string;
-  company: string;
-  shortName: string;
-  sector: string;
-  location: string;
-  period: string;
-  type: string;
-  current?: boolean;
-  summary: string;
-  metrics: ExperienceMetric[];
-  highlights: string[];
-  stack: string[];
-  diagramType: "enterprise-it" | "nuclear-ai" | "supply-chain" | "retail-ops" | "ngo-scale" | "web-seo";
-}
+export type WorkStatus = "LIVE" | "BUILD" | "CASE STUDY" | "ARCHIVED";
 
-export interface ProjectItem {
-  id: string;
-  index: string;
+export interface FlowNode {
+  step: string;
   title: string;
-  subtitle: string;
-  role: string;
-  period: string;
-  summary: string;
-  architecture: string;
-  metrics: ExperienceMetric[];
-  highlights: string[];
-  stack: string[];
-  href?: string;
-  hrefLabel?: string;
-  isInternal?: boolean;
+  detail: string;
+  badge?: string;
+  accent?: "vermilion" | "cobalt" | "neutral";
 }
 
-export interface CapabilityGroup {
+export interface WorkLink {
+  label: string;
+  href: string | null;
+  external?: boolean;
+  /** Documents an editable manifest slot rendered as a muted hairline note when href is null. */
+  placeholderSlot?: string;
+}
+
+export interface WorkItem {
+  id: string;
   index: string;
-  category: string;
-  description: string;
+  domainTag: string;
+  title: string;
+  status: WorkStatus;
+  categories: Exclude<WorkCategory, "All">[];
+  thesis: string;
+  overview: string;
+  statusNote?: string;
+  isRedacted?: boolean;
+  stack: string[];
+  flowCaption?: string;
+  systemFlow: FlowNode[];
+  highlights: string[];
+  links: WorkLink[];
+}
+
+export interface ExperienceEntry {
+  id: string;
+  index: string;
+  organization: string;
+  role: string;
+  period: string;
+  location: string;
+  metaNote?: string;
+  summary: string;
+  tags: string[];
+}
+
+export interface CapabilityRow {
+  index: string;
+  label: string;
+  summary: string;
   items: string[];
 }
 
-export interface CertificationItem {
-  title: string;
-  issuer: string;
+export interface EducationRecord {
+  institution: string;
+  degree: string;
   focus: string;
+  period: string;
+  graduation: string;
+  location: string;
+  distinction: string;
+  coursework: string[];
 }
+
+export interface ContactChannel {
+  index: string;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface NavSection {
+  id: "home" | "work" | "experience" | "about" | "contact";
+  index: string;
+  label: string;
+  shortLabel: string;
+  href: string;
+}
+
+export const NAV_SECTIONS: NavSection[] = [
+  { id: "home", index: "00", label: "Home", shortLabel: "Home", href: "#home" },
+  { id: "work", index: "01", label: "Work", shortLabel: "Work", href: "#work" },
+  {
+    id: "experience",
+    index: "02",
+    label: "Experience",
+    shortLabel: "Exp",
+    href: "#experience",
+  },
+  { id: "about", index: "03", label: "About", shortLabel: "About", href: "#about" },
+  {
+    id: "contact",
+    index: "04",
+    label: "Contact",
+    shortLabel: "Contact",
+    href: "#contact",
+  },
+];
+
+export const WORK_CATEGORIES: WorkCategory[] = [
+  "All",
+  "Product",
+  "Backend",
+  "Infra",
+  "Archive",
+];
 
 export const PROFILE = {
   name: "Abhijeet Singh",
-  firstName: "Abhijeet",
-  lastName: "Singh",
-  monogram: "AS",
-  title: "Business Technology & Full-Stack Automation Engineer",
+  handle: "ABHIJEET.APP",
+  dossierTag: "SYSTEMS DOSSIER",
+  edition: "2026",
+  title: "Computer Science Student & Systems Builder",
   location: "Greater Toronto Area, ON",
-  coordinates: "43.6532° N · 79.3832° W",
+  coordinates: "43.6532° N / 79.3832° W",
   email: "hello@abhijeet.app",
-  secondaryEmail: "abhijeetsingh3766@gmail.com",
-  resumeUrl: "/resume.pdf",
-  github: "https://github.com/forkyouabhi",
-  githubHandle: "@forkyouabhi",
   linkedin: "https://www.linkedin.com/in/abhijeet3101/",
-  spot2go: "https://spot2go.app",
-  heroHeadlineLine1: "Abhijeet",
-  heroHeadlineLine2: "Singh",
-  heroStatement:
-    "I don't wait to be assigned a problem. At NWMO, I automated ticket routing with Zia AI and rebuilt an Intune driver pipeline. At Loblaw, I shipped Python/FastAPI middleware handling 500+ weekly transactions. Both were gaps I found myself — both are still running.",
-  heroAffiliations: "PCL CONSTRUCTION · EX-NWMO · EX-LOBLAW",
-  heroMetrics: [
-    { value: "500+", label: "Weekly Ops Automated · Loblaw" },
-    { value: "100+", label: "Workstations Validated · NWMO" },
-    { value: "15+", label: "Zero-Trust Field iPads · NWMO" },
+  linkedinLabel: "/in/abhijeet3101",
+  github: "https://github.com/forkyouabhi",
+  githubLabel: "github.com/forkyouabhi",
+  resumeUrl: "/resume.pdf",
+  heroHeadline: "Practical systems, built to stay running.",
+  heroThesis:
+    "I design and ship full-stack web products, backend middleware, and enterprise IT automation—documented here as a curated dossier of vetted production work and redacted case studies.",
+  heroSummaryStrip: [
+    {
+      label: "CURRENT ROLE",
+      value: "PCL Constructors Canada Inc.",
+      detail: "IT Co-op · Fall 2026 – Winter 2027",
+    },
+    {
+      label: "SHIPPED SAAS",
+      value: "Kanto",
+      detail: "Live at usekanto.tech",
+      href: "https://usekanto.tech",
+    },
+    {
+      label: "EDUCATION",
+      value: "Lakehead University",
+      detail: "Honours BSc CS · May 2028",
+    },
   ],
+  aboutLead:
+    "Abhijeet Singh is a Computer Science student at Lakehead University (graduating May 2028) focused on building practical web and backend systems alongside hands-on hardware and self-hosted setups.",
+  aboutBody:
+    "My work spans shipping multi-user SaaS products from scratch, writing server-deployed Python and SQL middleware for enterprise scheduling teams, and automating ITSM routing in regulated corporate environments. I prefer boring, inspectable architecture over unnecessary abstraction—clear boundaries, strict input validation, and systems that behave predictably under load.",
 } as const;
 
-export const EXPERIENCES: ExperienceItem[] = [
+export const WORKS: WorkItem[] = [
+  {
+    id: "kanto",
+    index: "01",
+    domainTag: "PRODUCT / SAAS",
+    title: "Kanto",
+    status: "LIVE",
+    categories: ["Product", "Backend"],
+    thesis:
+      "Browser-based desk display app that evolved from a spare iPhone setup into a multi-user SaaS with meetings, one-tap Join, pre-call view, Spotify, focus timer, and weather.",
+    overview:
+      "Started as a personal ambient display on an unused iPhone and expanded into a multi-tenant web product backed by FastAPI, Neon PostgreSQL, and Docker on Render. Each user session runs through a per-user cache layer with encrypted Google and Spotify OAuth credentials, Stripe webhook billing sync, and hardened outbound request validation.",
+    statusNote:
+      "Security boundary: outbound proxy and metadata requests enforce strict SSRF protection against private, loopback, and link-local IP ranges before any fetch leaves the backend.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "JavaScript",
+      "Docker",
+      "Stripe",
+      "Google OAuth",
+      "Spotify OAuth",
+      "Render",
+      "Neon",
+    ],
+    flowCaption:
+      "Multi-user request, cache, encrypted OAuth, and short-lived client token topology.",
+    systemFlow: [
+      {
+        step: "01",
+        title: "Client / Spare iPhone",
+        detail:
+          "Desk display UI rendering meetings, one-tap Join, pre-call view, focus timer, and weather.",
+        accent: "neutral",
+      },
+      {
+        step: "02",
+        title: "FastAPI + Per-user Cache",
+        detail:
+          "API gateway with isolated per-user caching and outbound URL/IP validation.",
+        badge: "SSRF PROTECTION",
+        accent: "vermilion",
+      },
+      {
+        step: "03",
+        title: "OAuth (Encrypted) / Stripe Webhooks",
+        detail:
+          "Encrypted Google & Spotify credentials in Neon PostgreSQL plus verified Stripe billing webhooks.",
+        accent: "cobalt",
+      },
+      {
+        step: "04",
+        title: "Client-side Spotify (short-lived token)",
+        detail:
+          "Scoped short-lived playback token issued to the browser without exposing long-lived secrets.",
+        accent: "neutral",
+      },
+    ],
+    highlights: [
+      "Enforced SSRF protection on outbound requests—resolving and blocking private/loopback IP ranges and unsafe redirects.",
+      "Built a FastAPI + SQLAlchemy backend with per-user caching, encrypted OAuth token storage on Neon PostgreSQL, and verified Stripe webhooks deployed via Docker on Render.",
+      "Kept Spotify playback control client-side using short-lived scoped tokens so long-lived refresh credentials remain strictly server-side.",
+    ],
+    links: [
+      {
+        label: "Live App — usekanto.tech",
+        href: "https://usekanto.tech",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "pulsetrack",
+    index: "01+",
+    domainTag: "MOBILE / PRODUCT",
+    title: "PulseTrack",
+    // TODO: Switch status to "LIVE" once store release / public deployment is finalized.
+    status: "BUILD",
+    categories: ["Product"],
+    thesis: "Real-data mobile application built without mocked data.",
+    overview:
+      "Designed and engineered end-to-end against live data feeds from day one—no static fixtures or mocked API responses anywhere in the product flow. Stack metadata and release links below are typed as editable slots in src/data/portfolio.ts for drop-in updates.",
+    statusNote:
+      "Manifest slots ready: update PulseTrack's final status (BUILD / LIVE), stack array, and repository/store URLs directly inside src/data/portfolio.ts.",
+    // TODO: Replace with exact final PulseTrack technologies (e.g., React Native, Expo, Swift, Kotlin, API/DB).
+    stack: ["Mobile App", "Live Data API", "Zero-Mock Architecture"],
+    flowCaption:
+      "Live data ingestion path (update node details in src/data/portfolio.ts as modules finalize).",
+    systemFlow: [
+      {
+        step: "01",
+        title: "Live External Data Source",
+        detail:
+          "Real-time upstream responses ingested directly without static mock fixtures.",
+        accent: "neutral",
+      },
+      {
+        step: "02",
+        title: "Ingestion & Normalization",
+        detail:
+          "Schema validation, empty-state handling, and resilient request state management.",
+        badge: "NO MOCK DATA",
+        accent: "cobalt",
+      },
+      {
+        step: "03",
+        title: "Mobile Client View",
+        detail:
+          "Responsive mobile interface displaying verified live telemetry and user feedback states.",
+        accent: "neutral",
+      },
+    ],
+    highlights: [
+      "Engineered strictly around live upstream data from initial build—eliminating drift caused by mocked screens or synthetic fixtures.",
+      "Handled intermittent mobile connectivity with explicit loading, retry, and empty-data states.",
+      "Structured as a typed manifest entry with dedicated repository and store link slots ready to swap in without touching UI components.",
+    ],
+    links: [
+      // TODO: Replace href: null with your repository URL (e.g., "https://github.com/forkyouabhi/<repo>").
+      {
+        label: "Repository (Slot Pending)",
+        href: null,
+        placeholderSlot: "src/data/portfolio.ts → pulsetrack.links[0]",
+      },
+      // TODO: Replace href: null with your App Store / Play Store / TestFlight URL.
+      {
+        label: "Store / TestFlight (Slot Pending)",
+        href: null,
+        placeholderSlot: "src/data/portfolio.ts → pulsetrack.links[1]",
+      },
+    ],
+  },
+  {
+    id: "priotool",
+    index: "02",
+    domainTag: "BACKEND / MIDDLEWARE",
+    title: "PrioTool (Loblaw Companies Limited)",
+    status: "CASE STUDY",
+    categories: ["Backend"],
+    isRedacted: true,
+    thesis:
+      "Server-deployed Python and SQLAlchemy middleware querying Teradata for inbound scheduling workflows.",
+    overview:
+      "Built during Early 2026 to replace brittle manual and legacy data-fetching steps inside inbound scheduling workflows. Deployed on internal server infrastructure, the Python and SQLAlchemy service exposes validated query endpoints over Teradata without leaking database access or credentials to downstream clients.",
+    statusNote:
+      "Redacted engineering dossier: internal credentials, hostnames, table schemas, and proprietary scheduling rules are intentionally omitted.",
+    stack: ["Python", "SQLAlchemy", "FastAPI", "Teradata", "pytest", "CI/CD"],
+    flowCaption:
+      "Sanitized request-to-warehouse path. Internal schemas and query rules are redacted.",
+    systemFlow: [
+      {
+        step: "01",
+        title: "Scheduler Request",
+        detail:
+          "Inbound scheduling filter and prioritization parameters submitted from workflow consumers.",
+        accent: "neutral",
+      },
+      {
+        step: "02",
+        title: "Python + SQLAlchemy Middleware",
+        detail:
+          "Server-deployed request validation, parameterized query assembly, and connection lifecycle handling.",
+        badge: "SERVER DEPLOYED",
+        accent: "cobalt",
+      },
+      {
+        step: "03",
+        title: "Teradata Query Layer",
+        detail:
+          "Read-only parameterized execution returning normalized scheduling records to callers.",
+        badge: "SCHEMA REDACTED",
+        accent: "neutral",
+      },
+    ],
+    highlights: [
+      "Server-deployed Python and SQLAlchemy middleware decoupling scheduling workflows from brittle legacy scraping patterns.",
+      "Used parameterized Teradata queries with structured validation and automated regression checks before release.",
+      "Documented as a sanitized systems dossier with zero internal table names, credentials, URLs, or proprietary business logic.",
+    ],
+    links: [
+      {
+        label: "Internal Enterprise Dossier — Source Redacted",
+        href: null,
+      },
+    ],
+  },
+  {
+    id: "sdp-auto-assign",
+    index: "03",
+    domainTag: "IT AUTOMATION",
+    title: "ServiceDesk Plus Auto-Assign (NWMO)",
+    status: "CASE STUDY",
+    categories: ["Infra"],
+    isRedacted: true,
+    thesis:
+      "Predictive ticket group and technician assignment utilizing Zoho's Zia AI during my Summer 2026 IT Analyst co-op.",
+    overview:
+      "Implemented inside Zoho ServiceDesk Plus during my Summer 2026 co-op at the Nuclear Waste Management Organization. The workflow analyzes incoming ticket fields against historical resolution patterns to predict both the owning support group and technician, then enforces validation rules before automatic assignment commits.",
+    statusNote:
+      "Redacted workflow breakdown: internal queue names, technician rosters, and organizational compliance specifics are excluded.",
+    stack: [
+      "ServiceDesk Plus",
+      "Zoho Zia AI",
+      "ITSM Routing",
+      "Confidence Rules",
+      "Data Analysis",
+    ],
+    flowCaption:
+      "Redacted ITSM triage pipeline from ticket submission through validated assignment.",
+    systemFlow: [
+      {
+        step: "01",
+        title: "Ticket Intake",
+        detail:
+          "Incoming service request metadata, category signals, and normalized description fields.",
+        accent: "neutral",
+      },
+      {
+        step: "02",
+        title: "Zia Prediction",
+        detail:
+          "Zoho Zia AI evaluates historical ticket context to predict support group and technician.",
+        badge: "ZIA AI",
+        accent: "cobalt",
+      },
+      {
+        step: "03",
+        title: "Routing Validation",
+        detail:
+          "Confidence threshold and fallback guards route uncertain tickets cleanly to manual triage.",
+        badge: "FALLBACK GUARD",
+        accent: "vermilion",
+      },
+    ],
+    highlights: [
+      "Reviewed historical service ticket patterns to configure Zoho Zia AI predictions for both group-level and technician-level assignment.",
+      "Added explicit routing validation and fallback paths so low-confidence predictions default safely to manual review.",
+      "Delivered during the Summer 2026 IT Analyst co-op (474.15 hours completed as of Aug 21, 2026) with internal identifiers redacted.",
+    ],
+    links: [
+      {
+        label: "Internal ITSM Workflow — Redacted",
+        href: null,
+      },
+    ],
+  },
+  {
+    id: "spot2go",
+    index: "04",
+    domainTag: "VENTURE / ARCHIVE",
+    title: "Spot2Go",
+    status: "ARCHIVED",
+    categories: ["Archive"],
+    thesis:
+      "Study-space booking platform for local cafes in Thunder Bay that started as a university entrepreneurship project.",
+    overview:
+      "Built out of a Lakehead University entrepreneurship initiative to help students discover and reserve study-friendly tables at local Thunder Bay cafes. The platform combined venue profiles, time-slot availability, and full-stack web booking workflows before being retired.",
+    statusNote:
+      "No longer operational / archived — sunset as I shifted focus toward new ventures and systems projects.",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Docker", "Azure"],
+    flowCaption: "Historical architecture snapshot (platform formally retired).",
+    systemFlow: [
+      {
+        step: "01",
+        title: "Cafe Partner Profiles",
+        detail: "Local Thunder Bay venue listings, seating availability, and study-space metadata.",
+        accent: "neutral",
+      },
+      {
+        step: "02",
+        title: "Booking & Availability API",
+        detail: "PostgreSQL-backed reservation scheduling and slot validation.",
+        accent: "neutral",
+      },
+      {
+        step: "03",
+        title: "Thunder Bay Student Web App",
+        detail: "Responsive booking interface for students and local partners.",
+        badge: "ARCHIVED",
+        accent: "neutral",
+      },
+    ],
+    highlights: [
+      "Started as a university entrepreneurship project targeting real local cafes in Thunder Bay.",
+      "Shipped end-to-end full-stack reservation workflows with Next.js, TypeScript, PostgreSQL, and containerized deployment.",
+      "Formally archived and no longer operational; preserved here as an early venture milestone.",
+    ],
+    links: [
+      {
+        label: "Archived Venture — No Longer Operational",
+        href: null,
+      },
+    ],
+  },
+];
+
+export const EXPERIENCES: ExperienceEntry[] = [
   {
     id: "pcl",
     index: "01",
-    role: "Information Technology Student",
-    company: "PCL Construction",
-    shortName: "PCL Construction",
-    sector: "Business Technology · Enterprise Infrastructure",
+    organization: "PCL Constructors Canada Inc.",
+    role: "Information Technology Co-op",
+    period: "Fall 2026 – Winter 2027",
     location: "Toronto District / Oakville, ON",
-    period: "Sep 2026 — Present",
-    type: "Co-op",
-    current: true,
-    diagramType: "enterprise-it",
     summary:
-      "Supporting enterprise infrastructure, endpoint lifecycle, and Microsoft Power Platform automation across PCL's Toronto District and Oakville office.",
-    metrics: [
-      { value: "M365", label: "Intune · Autopilot · Entra ID" },
-      { value: "Power", label: "Apps · Automate · Power BI" },
-    ],
-    highlights: [
-      "Supporting hardware lifecycle operations across PCL's Oakville office — workstation provisioning, configuration, equipment audits, and shipment documentation to maintain accurate asset records.",
-      "Delivering frontline technical support across Toronto District infrastructure, diagnosing hardware, software, network, account, mobile device, and Microsoft 365 incidents via ServiceNow, Teams, phone, and in-person desks.",
-      "Assisting with Microsoft Intune, Autopilot, Entra ID, and enterprise endpoint deployment workflows across the district.",
-      "Translating business requirements into lightweight internal tooling, reporting, and workflow automation using Microsoft Power Apps, Power Automate, Power BI, and SharePoint / Microsoft Lists.",
-      "Contributing to IT process-improvement initiatives across hardware intake, equipment tracking, user communications, and standardized deployment pipelines.",
-    ],
-    stack: [
-      "ServiceNow",
-      "Power Apps",
-      "Power Automate",
-      "Power BI",
-      "Microsoft Intune",
-      "Autopilot",
-      "Entra ID",
-      "SharePoint",
-    ],
+      "Supporting enterprise IT infrastructure, endpoint lifecycle operations, Microsoft 365/Intune deployment workflows, and internal process automation across the Toronto District and Oakville office.",
+    tags: ["Intune", "Autopilot", "Entra ID", "ServiceNow", "Power Platform"],
   },
   {
     id: "nwmo",
     index: "02",
-    role: "Information Technology Analyst",
-    company: "Nuclear Waste Management Organization (NWMO)",
-    shortName: "NWMO",
-    sector: "Federally Regulated Nuclear Environment",
+    organization: "Nuclear Waste Management Organization (NWMO)",
+    role: "Information Technology Analyst Co-op",
+    period: "Summer 2026",
     location: "Toronto, ON",
-    period: "May 2026 — Aug 2026",
-    type: "Co-op",
-    diagramType: "nuclear-ai",
+    metaNote: "474.15 hours completed as of Aug 21, 2026",
     summary:
-      "Automated manual ticket routing with Zia AI, engineered zero-trust MDM for field iPads, and re-engineered an enterprise Intune printer deployment pipeline with zero unplanned compliance incidents.",
-    metrics: [
-      { value: "100+", label: "Workstations Relocated (<1 Wk)" },
-      { value: "15+", label: "Zero-Trust Field iPads Locked" },
-    ],
-    highlights: [
-      "Implemented Zia AI predictive routing in ServiceDesk Plus — analyzed historical ticket data, tuned confidence thresholds, and configured fallback rules to automate technician assignment across networking, cybersecurity, and hardware groups.",
-      "Re-engineered a failing printer driver deployment pipeline after root cause analysis uncovered a SYSTEM vs. user-context execution gap — rebuilt silent, idempotent Intune deployment using PowerShell, pnputil, and JSON config maps.",
-      "Designed a zero-trust mobile architecture for the Site Categorization team using Entra ID and Intune compliance profiles — scoped restrictions with team leads to lock 15+ field iPads to authorized apps only.",
-      "Validated 100+ workstations for a 300-person office relocation in under a week while maintaining zero unplanned compliance incidents across 4 concurrent workstreams.",
-      "Reduced incident resolution time by 15% with PowerShell/Shell automation and real-time SLA dashboards; consolidated vendor compliance records across 10 vendors.",
-    ],
-    stack: [
-      "Zia AI",
-      "ServiceDesk Plus",
-      "PowerShell",
-      "pnputil",
-      "Microsoft Intune",
-      "Entra ID",
-      "MS Defender",
-      "SharePoint",
-    ],
+      "Implemented Zoho Zia AI predictive ticket group and technician assignment in ServiceDesk Plus, rebuilt silent Intune driver deployment scripts, and supported endpoint/MDM operations in a regulated environment.",
+    tags: ["ServiceDesk Plus", "Zia AI", "PowerShell", "Intune", "Entra ID"],
   },
   {
     id: "loblaw",
     index: "03",
-    role: "Inbound Scheduling Analyst",
-    company: "Loblaw Companies Limited",
-    shortName: "Loblaw",
-    sector: "National Retail Supply Chain",
+    organization: "Loblaw Companies Limited",
+    role: "Inbound Scheduling / PrioTool Backend",
+    period: "Early 2026",
     location: "Brampton, ON",
-    period: "Jan 2026 — Apr 2026",
-    type: "Co-op",
-    diagramType: "supply-chain",
     summary:
-      "Architected and shipped PrioTool — a Python/FastAPI middleware replacing brittle legacy PHP scraping with direct Teradata SQL queries across national distribution centers.",
-    metrics: [
-      { value: "500+", label: "Weekly Transactions Automated" },
-      { value: "85%", label: "Automated Test Coverage" },
-    ],
-    highlights: [
-      "Built PrioTool, a Python/FastAPI middleware replacing legacy PHP scraping with direct Teradata SQL queries and GitHub Actions CI/CD — now supporting 500+ weekly supply chain transactions across 3 distribution centers and saving ~8 hours/week.",
-      "Achieved 85% automated test coverage using pytest and REST API integration suites, enabling near-zero deployment risk and continuous zero-downtime releases.",
-      "Developed and maintained Teradata and PostgreSQL reporting pipelines surfacing inbound scheduling metrics and data quality discrepancies for executive stakeholders.",
-      "Contributed to UAT cycles and internal QA documentation across scheduling systems, validating data integrity within Loblaw's enterprise supply chain compliance framework.",
-    ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "Teradata SQL",
-      "PostgreSQL",
-      "pytest",
-      "GitHub Actions",
-      "Power BI",
-    ],
-  },
-  {
-    id: "rcss",
-    index: "04",
-    role: "Personal Shopper — Fulfillment Operations",
-    company: "Real Canadian Superstore (Loblaw)",
-    shortName: "Real Canadian Superstore",
-    sector: "Frontline Retail Logistics",
-    location: "Thunder Bay, ON",
-    period: "Sep 2023 — Apr 2026",
-    type: "Operations",
-    diagramType: "retail-ops",
-    summary:
-      "Worked the operational floor inside Loblaw's internal retail fulfillment systems — frontline context that directly informed later corporate supply chain analytics and PrioTool.",
-    metrics: [
-      { value: "95%+", label: "Sustained Order Accuracy" },
-      { value: "2.8 yrs", label: "Frontline Operations Context" },
-    ],
-    highlights: [
-      "Sustained 95%+ order accuracy across peak fulfillment periods by coordinating high-throughput workflows in Loblaw's internal retail systems.",
-      "Identified and resolved fulfillment bottlenecks during high-volume spikes, improving order completion rates and building first-hand intuition for upstream scheduling constraints.",
-      "Delivered high-trust stakeholder and customer support in a fast-moving environment — directly carrying over to frontline Business Technology roles.",
-    ],
-    stack: ["Retail Fulfillment Systems", "Workflow Optimization", "Operations"],
+      "Engineered and server-deployed PrioTool—Python and SQLAlchemy middleware querying Teradata to support inbound scheduling workflows with parameterized SQL and automated testing.",
+    tags: ["Python", "SQLAlchemy", "FastAPI", "Teradata", "pytest"],
   },
   {
     id: "prshni",
-    index: "05",
-    role: "Co-Founder & Full-Stack Developer",
-    company: "Prshni Organisation",
-    shortName: "Prshni Organisation",
-    sector: "Civic Tech & Environmental NGO",
+    index: "04",
+    organization: "Prshni Organisation",
+    role: "Co-Founder & Web Developer",
+    period: "2020 – 2023",
     location: "New Delhi, India",
-    period: "Jul 2020 — Aug 2023",
-    type: "Founder",
-    diagramType: "ngo-scale",
     summary:
-      "Co-founded and scaled a youth-led environmental NGO from zero to multi-city operations over three years, shipping Python and Node.js automation services that reclaimed 40+ hours per month.",
-    metrics: [
-      { value: "40+ hrs", label: "Monthly Manual Work Reclaimed" },
-      { value: "3+ yrs", label: "0 → Multi-City Scale" },
-    ],
-    highlights: [
-      "Scaled a youth-led environmental organization from inception to multi-city operations by leading technology architecture, branding, and organizational strategy.",
-      "Reclaimed 40+ hours/month of manual data-entry overhead by shipping Python and Node.js automation services adopted as standard internal tooling.",
-      "Designed the full web presence, brand identity, and organic growth strategy across Meta and Google while securing government and NGO partnerships.",
-      "Built and mentored a core volunteer team in a resource-constrained, high-ownership environment.",
-    ],
-    stack: ["Python", "Node.js", "Web Architecture", "Brand & Growth", "Leadership"],
+      "Built the web presence, internal Python/Node.js automation scripts, and technical foundation while scaling a youth-led environmental organization across multiple cities.",
+    tags: ["Web Dev", "Python", "Node.js", "Automation"],
   },
   {
     id: "stech",
-    index: "06",
+    index: "05",
+    organization: "Stech Waterproofing Co.",
     role: "Web Developer",
-    company: "Stech Waterproofing Co.",
-    shortName: "Stech Waterproofing",
-    sector: "Commercial Web & SEO",
+    period: "2019 – 2020",
     location: "New Delhi, India",
-    period: "Jan 2019 — Jun 2020",
-    type: "Contract",
-    diagramType: "web-seo",
     summary:
-      "Designed, engineered, and deployed a responsive commercial web presence with technical on-page SEO and managed hosting.",
-    metrics: [
-      { value: "1.5 yrs", label: "End-to-End Web & Hosting" },
-      { value: "SEO", label: "Organic Search Architecture" },
-    ],
-    highlights: [
-      "Designed and delivered a responsive commercial website prioritizing cross-device usability and fast load performance.",
-      "Implemented structured on-page and technical SEO to expand organic discoverability for a regional contractor.",
-      "Managed server configuration, DNS, and hosting reliability end to end.",
-    ],
-    stack: ["HTML/CSS", "JavaScript", "Technical SEO", "Hosting"],
+      "Designed, built, and maintained a responsive commercial website, handling on-page technical SEO, DNS configuration, and managed hosting end to end.",
+    tags: ["HTML/CSS", "JavaScript", "Technical SEO", "Hosting"],
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: "priotool",
-    index: "01",
-    title: "PrioTool",
-    subtitle: "Enterprise Supply Chain Middleware · Loblaw",
-    role: "Architect & Lead Developer",
-    period: "2026",
-    summary:
-      "Internal Python & FastAPI middleware engineered for Loblaw's Supply Chain Analytics team — replacing brittle PHP scraping with direct Teradata SQL execution and automated CI/CD releases.",
-    architecture:
-      "PrioTool acts as a low-latency data bridge between national distribution centre schedules and analytics consumers. It translates scheduling prioritization rules into parameterized Teradata SQL queries served through FastAPI, verified by an 85% pytest + REST integration test suite on GitHub Actions.",
-    metrics: [
-      { value: "500+", label: "Weekly Transactions Automated" },
-      { value: "~8 hrs", label: "Analyst Time Saved Weekly" },
-      { value: "85%", label: "Automated Test Coverage" },
-    ],
-    highlights: [
-      "Replaced brittle DOM/PHP scraping with direct Teradata SQL pipelines across 3 distribution centres.",
-      "Built automated CI/CD pipeline with GitHub Actions and pytest integration testing.",
-      "Reduced prioritization report turnaround from hours of manual reconciliation to seconds.",
-    ],
-    stack: ["Python", "FastAPI", "Teradata SQL", "pytest", "GitHub Actions"],
-    isInternal: true,
-  },
-  {
-    id: "spot2go",
-    index: "02",
-    title: "Spot2Go",
-    subtitle: "Live Full-Stack AI Booking Platform",
-    role: "Founder & Lead Developer",
-    period: "Sep 2025 — Present",
-    summary:
-      "Production booking platform serving real users in Thunder Bay — connecting students and professionals with cafés, libraries, and co-working spaces using agentic AI workflows, PostgreSQL, and Azure.",
-    architecture:
-      "Full-stack Next.js and TypeScript platform backed by PostgreSQL with Row Level Security, real-time availability subscriptions, Dockerized services, GitHub Actions CI/CD, and agentic AI workflows automating core booking operations.",
-    metrics: [
-      { value: "Live", label: "In Production · Thunder Bay" },
-      { value: "AI", label: "Agentic Booking Workflows" },
-      { value: "CI/CD", label: "Docker · GitHub Actions · Azure" },
-    ],
-    highlights: [
-      "Shipped end-to-end production system spanning database schema, auth, real-time availability, and responsive UI.",
-      "Integrated agentic AI workflows to automate core venue discovery and booking operations.",
-      "Automated testing and continuous deployment pipelines via Docker, GitHub Actions, and Azure.",
-    ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Docker",
-      "Azure",
-      "GitHub Actions",
-    ],
-    href: "https://spot2go.app",
-    hrefLabel: "Visit spot2go.app",
-  },
-  {
-    id: "phonesense",
-    index: "03",
-    title: "PhoneSense",
-    subtitle: "Automated Device Anomaly Data Pipeline",
-    role: "Data & Systems Engineer",
-    period: "2025",
-    summary:
-      "Scheduled Python, pandas, and SQL data pipeline engineered to ingest, normalize, and anomaly-score 50,000+ device telemetry records with automated operational metrics reporting.",
-    architecture:
-      "Modular ETL architecture orchestrated with scheduled Shell scripts: raw device telemetry is normalized in pandas, scored against statistical anomaly thresholds, persisted to SQL tables, and distilled into automated operational health summaries.",
-    metrics: [
-      { value: "50,000+", label: "Device Records Processed" },
-      { value: "Auto", label: "Scheduled Shell Orchestration" },
-      { value: "ETL", label: "Python · pandas · SQL" },
-    ],
-    highlights: [
-      "Processed and anomaly-scored 50,000+ device telemetry records reliably through a repeatable ETL workflow.",
-      "Automated pipeline scheduling and metrics reporting using Shell scripting and structured SQL views.",
-      "Designed modular scoring logic to isolate anomalous device behavior cleanly for downstream review.",
-    ],
-    stack: ["Python", "SQL", "pandas", "Shell Scripting", "Anomaly Detection"],
-    href: "https://github.com/forkyouabhi",
-    hrefLabel: "Explore on GitHub",
-  },
-  {
-    id: "intune-driver-pipeline",
-    index: "04",
-    title: "Zero-Touch Driver Pipeline",
-    subtitle: "Idempotent Enterprise Intune Deployment · NWMO",
-    role: "Systems Automation Engineer",
-    period: "2026",
-    summary:
-      "Re-engineered a failing enterprise Xerox C8070 printer driver rollout after root cause analysis revealed a SYSTEM vs. user-context execution gap — rebuilt with PowerShell, pnputil, and JSON config maps.",
-    architecture:
-      "Decoupled driver staging from user-session execution by packaging signed INF drivers with declarative JSON configuration maps and idempotent PowerShell scripts executing via pnputil inside Microsoft Intune Win32 deployment contexts.",
-    metrics: [
-      { value: "Silent", label: "Zero-Touch Intune Rollout" },
-      { value: "100%", label: "Idempotent Execution" },
-      { value: "RCA", label: "SYSTEM Context Fix" },
-    ],
-    highlights: [
-      "Diagnosed root cause of silent deployment failures across SYSTEM vs. user-session contexts.",
-      "Engineered declarative JSON config maps driving PowerShell + pnputil silent installation and verification.",
-      "Published deployment pattern on GitHub alongside enterprise Microsoft Intune packaging.",
-    ],
-    stack: ["PowerShell", "pnputil", "JSON", "Microsoft Intune", "Windows Internals"],
-    href: "https://github.com/forkyouabhi/-Xerox-C8070_Deployment",
-    hrefLabel: "View Repository",
-  },
-];
-
-export const CAPABILITIES: CapabilityGroup[] = [
-  {
-    index: "01",
-    category: "Languages & Scripting",
-    description: "Production backends, systems programming, and enterprise automation.",
-    items: ["Python", "TypeScript", "JavaScript", "C++", "C#", "SQL", "PowerShell", "Bash"],
-  },
-  {
-    index: "02",
-    category: "Application & API Engineering",
-    description: "Full-stack platforms, high-throughput REST APIs, and automated testing.",
-    items: ["Next.js", "React", "FastAPI", "Node.js", "MERN Stack", "pandas", "pytest"],
-  },
-  {
-    index: "03",
-    category: "Data, Cloud & Delivery",
-    description: "Warehouse analytics, anomaly pipelines, and continuous deployment.",
-    items: [
-      "PostgreSQL",
-      "Teradata",
-      "MySQL",
-      "MongoDB",
-      "Data Science",
-      "Azure",
-      "Docker",
-      "GitHub Actions",
-      "Power BI",
-    ],
-  },
-  {
-    index: "04",
-    category: "Business Technology & Zero-Trust IT",
-    description: "AI ticket routing, Intune MDM architecture, and Microsoft Power Platform.",
-    items: [
-      "Microsoft Intune",
-      "Autopilot",
-      "Entra ID",
-      "Power Apps",
-      "Power Automate",
-      "ServiceNow",
-      "ServiceDesk Plus (Zia AI)",
-      "MS Defender",
-      "SharePoint",
-    ],
-  },
-];
-
-export const CERTIFICATIONS: CertificationItem[] = [
-  {
-    title: "Full Stack Web Development (MERN Stack)",
-    issuer: "Certification",
-    focus: "MongoDB · Express · React · Node.js",
-  },
-  {
-    title: "Introduction to Programming Using Python",
-    issuer: "Certification",
-    focus: "Core Python · Scripting · Automation",
-  },
-  {
-    title: "Beyond Chat: A Quick Guide to Copilot Cowork in Microsoft 365",
-    issuer: "Microsoft 365 AI",
-    focus: "Enterprise AI Workflows · Copilot",
-  },
-];
-
-export const EDUCATION = {
+export const EDUCATION: EducationRecord = {
+  institution: "Lakehead University",
   degree: "Honours BSc in Computer Science",
   focus: "Business Focus · Co-op Program",
-  institution: "Lakehead University",
+  period: "Sep 2023 – May 2028",
+  graduation: "Graduating May 2028",
   location: "Thunder Bay, ON",
-  period: "Sep 2023 — May 2028",
   distinction: "Dean's List 2025–26",
   coursework: [
+    "Data Structures & Algorithms",
     "Software Engineering",
-    "Data Structures & Algorithms (C/C++)",
-    "Assembly Language & Operating Systems",
+    "Operating Systems & Assembly",
     "Systems Analysis & Design",
     "Object-Oriented Programming",
     "Mobile Computing",
   ],
-  honors: [
-    {
-      title: "Dean's List — Academic Excellence",
-      organization: "Lakehead University",
-      period: "2025 — 2026",
-      detail: "Recognized for top academic standing in Honours Computer Science with Business.",
-    },
-    {
-      title: "2nd Place — Lakehead CS Club Hackathon",
-      organization: "12 Competing Teams",
-      period: "April 2025",
-      detail:
-        "Designed, engineered, and shipped a full-stack Python & React application in 24 hours.",
-    },
-  ],
-} as const;
+};
+
+export const CAPABILITY_ROWS: CapabilityRow[] = [
+  {
+    index: "01",
+    label: "Backend & Data",
+    summary: "APIs, middleware, relational querying, and test harnesses.",
+    items: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Teradata", "pytest"],
+  },
+  {
+    index: "02",
+    label: "Web & Product",
+    summary: "Full-stack interfaces, typed data manifests, and payment/OAuth flows.",
+    items: ["TypeScript", "JavaScript", "Next.js", "React", "Stripe", "OAuth 2.0"],
+  },
+  {
+    index: "03",
+    label: "Enterprise IT",
+    summary: "ITSM automation, endpoint lifecycle, and identity workflows.",
+    items: ["ServiceDesk Plus", "Zoho Zia AI", "ServiceNow", "Intune", "Entra ID", "PowerShell"],
+  },
+  {
+    index: "04",
+    label: "Hardware & Self-Hosted",
+    summary: "Containerized deployments, desk-display hardware, and local tooling.",
+    items: ["Docker", "Linux", "Render", "Neon", "CI/CD", "DNS & Self-Hosting"],
+  },
+];
+
+export const CONTACT_CHANNELS: ContactChannel[] = [
+  {
+    index: "01",
+    label: "Email",
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
+    external: false,
+  },
+  {
+    index: "02",
+    label: "LinkedIn",
+    value: PROFILE.linkedinLabel,
+    href: PROFILE.linkedin,
+    external: true,
+  },
+  {
+    index: "03",
+    label: "GitHub",
+    value: PROFILE.githubLabel,
+    href: PROFILE.github,
+    external: true,
+  },
+  {
+    index: "04",
+    label: "Resume PDF",
+    value: "resume.pdf",
+    href: PROFILE.resumeUrl,
+    external: true,
+  },
+];
