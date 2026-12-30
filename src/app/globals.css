@@ -4,6 +4,7 @@
   --color-paper: #f2f4f2;
   --color-surface: #ffffff;
   --color-surface-alt: #e6ebe8;
+  --color-obsidian: #0d1311;
   --color-ink: #0f1513;
   --color-ink-muted: #4e5a56;
   --color-rule: #cbd3cf;
@@ -337,6 +338,15 @@ body {
 
 .telemetry-marquee-wrap:hover .telemetry-marquee {
   animation-play-state: paused;
+}
+
+.ambient-paused .spin-slow,
+.ambient-paused .spin-reverse,
+.ambient-paused .bus-pulse-x,
+.ambient-paused .bus-pulse-y,
+.ambient-paused .signal-blink,
+.ambient-paused .telemetry-marquee {
+  animation-play-state: paused !important;
 }
 
 /* Unconditional disable when user toggles Reduce Motion ON */

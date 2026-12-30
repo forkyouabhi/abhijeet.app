@@ -17,27 +17,70 @@ export function ContactSection({ onBackToTop }: ContactSectionProps) {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-28 bg-surface px-5 pt-12 sm:px-8 sm:pt-16 lg:scroll-mt-10 lg:px-12 lg:pt-20"
+      className="scroll-mt-28 bg-surface px-5 pt-14 sm:px-8 sm:pt-20 lg:scroll-mt-10 lg:px-12 lg:pt-24"
     >
       <div className="mx-auto max-w-5xl">
-        {/* Section header */}
-        <div className="flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-end">
-          <div>
+        {/* Monumental Closing Spread */}
+        <div className="grid grid-cols-1 items-end gap-8 pb-8 md:grid-cols-12">
+          <div className="md:col-span-9">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">
               04 / Contact
             </p>
             <h2
               id="contact-heading"
-              className="mt-2 font-display text-[38px] font-normal leading-[1.05] tracking-[-0.02em] text-ink sm:text-[48px]"
+              className="mt-3 font-display text-[48px] font-normal leading-[0.98] tracking-[-0.02em] text-ink sm:text-[64px]"
             >
-              Get in <em className="italic">touch.</em>
+              Let&apos;s build something{" "}
+              <em className="italic text-pine">worth running.</em>
             </h2>
+            <p className="mt-4 max-w-lg text-[14.5px] leading-[1.65] text-ink-muted">
+              Open to backend, full-stack, and enterprise IT engineering
+              conversations—or technical notes on Kanto and systems design.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="group inline-flex items-center gap-2 rounded-[2px] border border-pine bg-pine px-5 py-3 font-mono text-[11.5px] font-semibold tracking-[0.06em] text-white hover:opacity-90"
+              >
+                <span>{PROFILE.email}</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-[2px] border border-ink bg-paper px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink hover:bg-ink hover:text-paper"
+              >
+                <span>Resume PDF</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
-          <p className="max-w-sm text-[13.5px] leading-[1.6] text-ink-muted sm:text-right">
-            Open to backend, full-stack, and enterprise IT engineering roles—or
-            technical notes on Kanto and systems architecture.
-          </p>
+
+          {/* Minimal closing geometric mark */}
+          <div className="hidden justify-end md:col-span-3 md:flex">
+            <svg
+              aria-hidden="true"
+              width="124"
+              height="124"
+              viewBox="0 0 124 124"
+            >
+              <circle cx="62" cy="62" r="56" fill="none" stroke="#0F1513" strokeWidth="1" />
+              <circle cx="62" cy="62" r="38" fill="none" stroke="#0B6E4F" strokeWidth="1" strokeDasharray="6 6" />
+              <rect x="48" y="48" width="28" height="28" fill="#0F1513" />
+              <rect x="70" y="34" width="14" height="14" fill="#C46A08" />
+              <line x1="6" y1="62" x2="118" y2="62" stroke="#CBD3CF" strokeWidth="1" />
+            </svg>
+          </div>
         </div>
+
         <DrawRule tone="ink" />
 
         {/* Compact 4-cell Swiss hairline correspondence grid */}
@@ -67,7 +110,6 @@ export function ContactSection({ onBackToTop }: ContactSectionProps) {
               <span className="break-all font-sans text-[15px] font-semibold text-ink transition-colors duration-150 group-hover:text-pine">
                 {channel.value}
               </span>
-              {/* Hover bottom pine bar */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-pine transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
@@ -76,7 +118,7 @@ export function ContactSection({ onBackToTop }: ContactSectionProps) {
           ))}
         </div>
 
-        {/* Compact colophon bar */}
+        {/* Colophon bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-rule py-6 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted sm:flex-row sm:items-center">
           <p>
             &copy; {year} {PROFILE.name} · {PROFILE.handle} · {PROFILE.location}

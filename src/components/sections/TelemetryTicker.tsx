@@ -9,13 +9,16 @@ const TICKER_ITEMS = [
   { code: "EDU", text: "LAKEHEAD CS · MAY 2028", tone: "ink" },
 ] as const;
 
-export function TelemetryTicker() {
+export function TelemetryTicker({ paused = false }: { paused?: boolean }) {
   const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
   return (
     <div
       aria-label="Systems ticker"
-      className="telemetry-marquee-wrap overflow-x-clip border-t border-ink/20 bg-ink text-paper"
+      className={cn(
+        "telemetry-marquee-wrap overflow-x-clip border-t border-ink/20 bg-obsidian text-paper",
+        paused && "ambient-paused"
+      )}
     >
       <div className="telemetry-marquee flex w-max items-center py-2.5">
         {repeated.map((item, idx) => (
