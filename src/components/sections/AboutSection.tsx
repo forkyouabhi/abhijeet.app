@@ -7,74 +7,54 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-28 border-b border-ink/20 bg-paper px-5 py-12 sm:px-8 sm:py-16 lg:scroll-mt-10 lg:px-12 lg:py-20"
+      className="scroll-mt-24 border-t border-white/15 bg-canvas px-6 py-20 sm:px-10 lg:scroll-mt-0 lg:px-16 lg:py-28 xl:px-20"
     >
-      <div className="mx-auto max-w-5xl">
-        <div className="pb-5">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">
-            03 / About
-          </p>
-        </div>
-        <DrawRule tone="ink" />
+      <div className="max-w-6xl">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
+          03 / About
+        </p>
 
-        {/* Asymmetric Manifesto + Dark Foundations Monolith */}
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left editorial manifesto & lab anecdotes */}
-          <Reveal className="space-y-8 lg:col-span-7">
-            <div>
-              <h2
-                id="about-heading"
-                className="font-display text-[44px] font-normal leading-[1.0] tracking-[-0.02em] text-ink sm:text-[58px]"
-              >
-                <span className="block">{PROFILE.manifestoLine1}</span>
-                <span className="block italic text-ink-muted">
-                  {PROFILE.manifestoLine2}
-                </span>
-              </h2>
+        {/* Massive two-tone manifesto */}
+        <h2
+          id="about-heading"
+          className="mt-4 max-w-4xl font-display text-[38px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[54px] lg:text-[64px]"
+        >
+          <span className="block text-ink">{PROFILE.manifestoLine1}</span>
+          <span className="block text-ink-dim">{PROFILE.manifestoLine2}</span>
+        </h2>
 
-              <div className="mt-6 max-w-xl space-y-4">
-                <p className="text-[15.5px] leading-[1.68] text-ink">
-                  {PROFILE.aboutLead}
-                </p>
-                <p className="text-[14.5px] leading-[1.7] text-ink-muted">
-                  {PROFILE.aboutBody}
-                </p>
-              </div>
+        <DrawRule tone="strong" className="mt-10" />
+
+        {/* Open 12-col split */}
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-0">
+          {/* Left: Story + Off the clock */}
+          <Reveal className="space-y-10 lg:col-span-7 lg:pr-12">
+            <div className="max-w-xl space-y-4">
+              <p className="text-[16px] leading-[1.68] text-ink">
+                {PROFILE.aboutLead}
+              </p>
+              <p className="text-[15px] leading-[1.7] text-ink-muted">
+                {PROFILE.aboutBody}
+              </p>
             </div>
 
-            {/* Sharp-cornered capability markers */}
             <div>
-              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                Working Domains &amp; Tools
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                Off the Clock
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                {CAPABILITY_ROWS.flatMap((row) => row.items).map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-[2px] border border-ink/20 bg-surface px-2.5 py-1 font-mono text-[10.5px] text-ink"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Off the clock / Lab & Hardware anecdotes */}
-            <div className="border-t border-rule pt-6">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pine">
-                Off the Clock · Hardware &amp; Lab
-              </p>
-              <div className="mt-4 divide-y divide-rule border-b border-rule">
+              <div className="mt-4 divide-y divide-white/10 border-t border-white/10">
                 {PROFILE.labNotes.map((note) => (
                   <div
                     key={note.index}
-                    className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4"
+                    className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4"
                   >
-                    <p className="font-mono text-[10.5px] font-semibold text-ink sm:col-span-4">
-                      <span className="mr-2 text-pine">{note.index}</span>
+                    <p className="font-display text-[14px] font-semibold text-ink sm:col-span-4">
+                      <span className="mr-2 font-mono text-[10px] text-ink-dim">
+                        {note.index}
+                      </span>
                       {note.title}
                     </p>
-                    <p className="text-[13px] leading-[1.58] text-ink-muted sm:col-span-8">
+                    <p className="text-[13.5px] leading-[1.6] text-ink-muted sm:col-span-8">
                       {note.body}
                     </p>
                   </div>
@@ -83,73 +63,43 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          {/* Right: Tall Inverted Obsidian Education & Principles Monolith */}
+          {/* Right: Open Education & Capabilities */}
           <Reveal
-            delayMs={90}
-            className="relative overflow-hidden rounded-[2px] border border-ink bg-obsidian text-paper lg:col-span-5"
+            delayMs={80}
+            className="space-y-10 lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-12"
           >
-            {/* Heavy 3px pine top rule */}
-            <div aria-hidden="true" className="h-[3px] w-full bg-pine" />
-
-            <div className="relative z-10 p-6 sm:p-7">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#34d399]">
-                Learning, Always.
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                Education
               </p>
+              <h3 className="mt-3 font-display text-[26px] font-bold tracking-[-0.02em] text-ink">
+                {EDUCATION.institution}
+              </h3>
+              <p className="mt-1 text-[14.5px] text-ink-muted">
+                {EDUCATION.degree} · {EDUCATION.focus}
+              </p>
+              <p className="mt-2 font-mono text-[11px] tabular-nums text-ink-dim">
+                {EDUCATION.period} · {EDUCATION.distinction}
+              </p>
+            </div>
 
-              <div className="mt-5 border-b border-paper/15 pb-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/55">
-                  {EDUCATION.period} · {EDUCATION.location}
-                </p>
-                <h3 className="mt-2 font-display text-[32px] font-normal leading-tight text-paper">
-                  {EDUCATION.institution}
-                </h3>
-                <p className="mt-1 text-[14px] font-medium text-paper/90">
-                  {EDUCATION.degree}
-                </p>
-                <p className="mt-0.5 font-mono text-[11px] text-paper/60">
-                  {EDUCATION.focus} · {EDUCATION.distinction}
-                </p>
-
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {EDUCATION.coursework.map((course) => (
-                    <li
-                      key={course}
-                      className="rounded-[2px] border border-paper/15 bg-paper/5 px-2 py-0.5 font-mono text-[9.5px] text-paper/75"
-                    >
-                      {course}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* 3 Engineering Principles */}
-              <div className="mt-6 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#f59e0b]">
-                  Operating Principles
-                </p>
-                {PROFILE.principles.map((p) => (
-                  <div key={p.index} className="space-y-1">
-                    <p className="font-sans text-[13.5px] font-semibold text-paper">
-                      <span className="mr-2 font-mono text-[10px] text-[#34d399]">
-                        {p.index}
-                      </span>
-                      {p.title}
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                Working Stack
+              </p>
+              <div className="mt-4 divide-y divide-white/10 border-t border-white/10">
+                {CAPABILITY_ROWS.map((row) => (
+                  <div key={row.index} className="py-3.5">
+                    <p className="font-display text-[13.5px] font-semibold text-ink">
+                      {row.label}
                     </p>
-                    <p className="text-[12.5px] leading-[1.55] text-paper/65">
-                      {p.body}
+                    <p className="mt-1 font-mono text-[11px] leading-[1.6] text-ink-dim">
+                      {row.items.join(" · ")}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Subtle dark-on-dark embossed monogram watermark */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 right-3 select-none font-display text-[140px] italic leading-none text-paper/[0.045]"
-            >
-              AS
-            </span>
           </Reveal>
         </div>
       </div>

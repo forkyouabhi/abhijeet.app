@@ -1,38 +1,31 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f2f4f2;
-  --color-surface: #ffffff;
-  --color-surface-alt: #e6ebe8;
-  --color-obsidian: #0d1311;
-  --color-ink: #0f1513;
-  --color-ink-muted: #4e5a56;
-  --color-rule: #cbd3cf;
-  --color-pine: #0b6e4f;
-  --color-pine-soft: #e3f2ec;
-  --color-amber: #c46a08;
-  --color-amber-soft: #fcf0e1;
+  --color-canvas: #09090b;
+  --color-surface: #111114;
+  --color-ink: #f4f4f5;
+  --color-ink-muted: #8b8b94;
+  --color-ink-dim: #52525b;
+  --color-rule: rgba(255, 255, 255, 0.12);
+  --color-rule-strong: rgba(255, 255, 255, 0.24);
+  --color-accent: #ff4d00;
 
-  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
-  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f2f4f2;
-  --surface: #ffffff;
-  --surface-alt: #e6ebe8;
-  --ink: #0f1513;
-  --ink-muted: #4e5a56;
-  --rule: #cbd3cf;
-  --pine: #0b6e4f;
-  --amber: #c46a08;
-  --scroll-progress: 0;
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #111114;
+  --ink: #f4f4f5;
+  --ink-muted: #8b8b94;
+  --accent: #ff4d00;
 }
 
 html {
-  background-color: var(--paper);
+  background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -41,18 +34,18 @@ html {
 }
 
 body {
-  background-color: var(--paper);
+  background-color: var(--canvas);
   color: var(--ink);
   min-height: 100svh;
 }
 
 ::selection {
-  background-color: #0b6e4f;
-  color: #ffffff;
+  background-color: #ff4d00;
+  color: #09090b;
 }
 
 :focus-visible {
-  outline: 2px solid #0b6e4f;
+  outline: 2px solid #ff4d00;
   outline-offset: 2px;
 }
 
@@ -60,7 +53,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial curtain reveal (transform + opacity only) */
+/* Masked headline curtain reveal (transform + opacity only) */
 @keyframes curtainUp {
   from {
     opacity: 0;
@@ -81,19 +74,19 @@ body {
   animation-delay: 60ms;
 }
 .curtain-delay-2 {
-  animation-delay: 150ms;
+  animation-delay: 140ms;
 }
 .curtain-delay-3 {
-  animation-delay: 240ms;
+  animation-delay: 220ms;
 }
 .curtain-delay-4 {
-  animation-delay: 340ms;
+  animation-delay: 300ms;
 }
 
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -102,24 +95,24 @@ body {
 }
 
 .hero-fade-up {
-  animation: heroFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Scroll-triggered dossier reveal (transform + opacity only, visible by default) */
+/* Visible-by-default scroll reveal (only hidden when strictly below fold) */
 .dossier-reveal {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dossier-reveal[data-reveal="hidden"] {
   opacity: 0.01;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 22px, 0);
 }
 
-/* Self-drawing hairline rule (fully drawn by default) */
+/* Self-drawing hairline rule (drawn by default) */
 .draw-rule {
   transform-origin: left center;
   transform: scaleX(1);
@@ -143,10 +136,10 @@ body {
 }
 
 .panel-fade {
-  animation: panelFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: panelFade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Command modal entrance */
+/* Modal entrance */
 @keyframes backdropFade {
   from {
     opacity: 0;
@@ -159,7 +152,7 @@ body {
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.97);
+    transform: translate3d(0, -10px, 0) scale(0.98);
   }
   to {
     opacity: 1;
@@ -175,7 +168,7 @@ body {
   animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Oscilloscope / schematic drafting ring rotations */
+/* Sculptural hero arc rotation */
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -185,71 +178,22 @@ body {
   }
 }
 
-@keyframes spinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
 .spin-slow {
   transform-box: fill-box;
   transform-origin: center;
-  animation: spinSlow 46s linear infinite;
+  animation: spinSlow 52s linear infinite;
 }
 
-.spin-reverse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spinReverse 32s linear infinite;
-}
-
-/* Bus & flow signal packet animations (transform + opacity only) */
-@keyframes busPulseX {
-  0% {
-    opacity: 0;
-    transform: translate3d(-6px, 0, 0);
-  }
-  18% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(42px, 0, 0);
-  }
-}
-
-@keyframes busPulseY {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -6px, 0);
-  }
-  18% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 42px, 0);
-  }
-}
-
+/* System flow traveling signal packets */
 @keyframes packetX {
   0% {
     opacity: 0;
     transform: translate3d(0px, 0, 0);
   }
-  18% {
+  20% {
     opacity: 1;
   }
-  82% {
+  80% {
     opacity: 1;
   }
   100% {
@@ -263,10 +207,10 @@ body {
     opacity: 0;
     transform: translate3d(0, 0px, 0);
   }
-  18% {
+  20% {
     opacity: 1;
   }
-  82% {
+  80% {
     opacity: 1;
   }
   100% {
@@ -278,7 +222,7 @@ body {
 @keyframes nodeCascade {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -290,66 +234,29 @@ body {
   0%,
   100% {
     opacity: 1;
-    transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    transform: scale(0.8);
+    opacity: 0.3;
   }
-}
-
-.bus-pulse-x {
-  animation: busPulseX 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.bus-pulse-y {
-  animation: busPulseY 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .packet-x {
-  animation: packetX 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: packetX 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .packet-y {
-  animation: packetY 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: packetY 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .node-cascade {
-  animation: nodeCascade 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: nodeCascade 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .signal-blink {
-  animation: signalBlink 1.8s ease-in-out infinite;
+  animation: signalBlink 2s ease-in-out infinite;
 }
 
-/* Telemetry ticker marquee (transform only) */
-@keyframes marqueeX {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.telemetry-marquee {
-  animation: marqueeX 30s linear infinite;
-}
-
-.telemetry-marquee-wrap:hover .telemetry-marquee {
-  animation-play-state: paused;
-}
-
-.ambient-paused .spin-slow,
-.ambient-paused .spin-reverse,
-.ambient-paused .bus-pulse-x,
-.ambient-paused .bus-pulse-y,
-.ambient-paused .signal-blink,
-.ambient-paused .telemetry-marquee {
-  animation-play-state: paused !important;
-}
-
-/* Unconditional disable when user toggles Reduce Motion ON */
+/* Unconditional disable when Reduce Motion is toggled ON */
 html[data-reduce-motion="true"] *,
 html[data-reduce-motion="true"] *::before,
 html[data-reduce-motion="true"] *::after {
@@ -368,7 +275,6 @@ html[data-reduce-motion="true"] .modal-enter,
 html[data-reduce-motion="true"] .backdrop-fade {
   opacity: 1 !important;
   transform: none !important;
-  will-change: auto !important;
 }
 
 html[data-reduce-motion="true"] .draw-rule,
@@ -376,21 +282,14 @@ html[data-reduce-motion="true"] .draw-rule[data-reveal="hidden"] {
   transform: scaleX(1) !important;
 }
 
-html[data-reduce-motion="true"] .telemetry-marquee {
-  animation: none !important;
-  transform: none !important;
-}
-
-html[data-reduce-motion="true"] .bus-pulse-x,
-html[data-reduce-motion="true"] .bus-pulse-y,
 html[data-reduce-motion="true"] .packet-x,
 html[data-reduce-motion="true"] .packet-y {
   animation: none !important;
-  opacity: 0.55 !important;
+  opacity: 0.5 !important;
   transform: none !important;
 }
 
-/* Respect OS prefers-reduced-motion before hydration or unless explicitly toggled off */
+/* Respect OS prefers-reduced-motion before hydration or unless toggled off */
 @media (prefers-reduced-motion: reduce) {
   html:not([data-reduce-motion="false"]) *,
   html:not([data-reduce-motion="false"]) *::before,
@@ -410,24 +309,10 @@ html[data-reduce-motion="true"] .packet-y {
   html:not([data-reduce-motion="false"]) .backdrop-fade {
     opacity: 1 !important;
     transform: none !important;
-    will-change: auto !important;
   }
 
   html:not([data-reduce-motion="false"]) .draw-rule,
   html:not([data-reduce-motion="false"]) .draw-rule[data-reveal="hidden"] {
     transform: scaleX(1) !important;
   }
-
-  html:not([data-reduce-motion="false"]) .telemetry-marquee {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }

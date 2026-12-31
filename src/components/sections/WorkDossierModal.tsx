@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Lock, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { WorkItem } from "@/data/portfolio";
 import { SystemFlowStrip } from "@/components/sections/SystemFlowStrip";
-import { cn } from "@/lib/utils";
 
 interface WorkDossierModalProps {
   work: WorkItem | null;
@@ -58,16 +57,9 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
 
   if (!work) return null;
 
-  const topAccentClass =
-    work.status === "LIVE"
-      ? "bg-pine"
-      : work.status === "ARCHIVED"
-      ? "bg-ink"
-      : "bg-amber";
-
   return (
     <div
-      className="backdrop-fade fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 px-4 py-8 sm:py-14"
+      className="backdrop-fade fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 px-4 py-10 sm:py-16"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -78,30 +70,19 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`dossier-modal-title-${work.id}`}
-        className="modal-enter relative w-full max-w-3xl rounded-[2px] border border-ink bg-surface"
+        className="modal-enter relative w-full max-w-3xl border border-white/20 bg-[#0d0d10]"
       >
-        {/* Heavy 4px top monograph accent rule */}
-        <div aria-hidden="true" className={cn("h-1 w-full", topAccentClass)} />
+        <div aria-hidden="true" className="h-[2px] w-full bg-accent" />
 
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-7 sm:py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-              <span className="font-semibold text-pine">{work.index}</span>
-              <span>—</span>
-              <span>{work.domainTag}</span>
-              <span>·</span>
-              <span>{work.status}</span>
-              {work.isRedacted && (
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-ink/25 bg-paper px-1.5 py-0.5 text-[9px] text-ink-muted">
-                  <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-                  Redacted
-                </span>
-              )}
-            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+              <span className="text-accent">{work.index}</span> — {work.domainTag} · {work.status}
+              {work.isRedacted ? " · REDACTED" : ""}
+            </p>
             <h2
               id={`dossier-modal-title-${work.id}`}
-              className="mt-2 font-display text-[32px] font-normal leading-[1.06] text-ink sm:text-[40px]"
+              className="mt-2 font-display text-[30px] font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[36px]"
             >
               {work.title}
             </h2>
@@ -115,39 +96,32 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close dossier modal"
-            className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-rule bg-paper px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted hover:border-ink hover:text-ink"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted hover:text-ink"
           >
             <span>ESC</span>
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Body chapters */}
-        <div className="space-y-6 px-5 py-6 sm:px-7">
-          {/* Embedded System Flow */}
+        <div className="space-y-8 px-6 py-7 sm:px-8">
           <div>
-            <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pine">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
               System Topology
             </p>
-            <SystemFlowStrip
-              nodes={work.systemFlow}
-              caption={work.flowCaption}
-              theme="light"
-            />
+            <SystemFlowStrip nodes={work.systemFlow} caption={work.flowCaption} />
           </div>
 
-          {/* Numbered editorial chapters */}
-          <div className="divide-y divide-rule border-y border-rule">
+          <div className="divide-y divide-white/10 border-y border-white/10">
             {work.dossierChapters.map((chapter) => (
               <div
                 key={chapter.index}
-                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:gap-5"
+                className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
               >
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-pine sm:col-span-3 sm:pt-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent sm:col-span-3 sm:pt-0.5">
                   {chapter.index} / NOTE
                 </p>
                 <div className="sm:col-span-9">
-                  <h3 className="font-sans text-[15px] font-semibold text-ink">
+                  <h3 className="font-display text-[16px] font-semibold text-ink">
                     {chapter.heading}
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.68] text-ink-muted">
@@ -158,34 +132,19 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
             ))}
           </div>
 
-          {/* Stack */}
-          <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-              Stack &amp; Components
-            </p>
-            <ul className="flex flex-wrap gap-1.5">
-              {work.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-[2px] border border-rule bg-paper px-2 py-0.5 font-mono text-[10px] text-ink"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="font-mono text-[11px] leading-[1.7] text-ink-dim">
+            {work.stack.join(" · ")}
+          </p>
 
-          {/* Honesty / Scope footnote */}
           {work.honestyNote && (
-            <div className="border-l-2 border-amber bg-paper px-3.5 py-2.5 font-mono text-[10.5px] leading-[1.55] text-ink-muted">
-              SCOPE NOTE // {work.honestyNote}
-            </div>
+            <p className="border-l border-accent/70 pl-4 font-mono text-[10.5px] leading-[1.6] text-ink-muted">
+              {work.honestyNote}
+            </p>
           )}
         </div>
 
-        {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper px-5 py-3.5 sm:px-7">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-4 sm:px-8">
+          <div className="flex flex-wrap items-center gap-5">
             {work.links.map((link) =>
               link.href ? (
                 <a
@@ -193,7 +152,7 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-pine bg-pine px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-white hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -201,7 +160,7 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
               ) : (
                 <span
                   key={link.label}
-                  className="rounded-[2px] border border-dashed border-ink/25 bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted"
+                  className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-dim"
                 >
                   {link.label}
                 </span>
@@ -214,7 +173,7 @@ export function WorkDossierModal({ work, onClose }: WorkDossierModalProps) {
             onClick={onClose}
             className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink"
           >
-            Close Dossier
+            Close
           </button>
         </div>
       </div>

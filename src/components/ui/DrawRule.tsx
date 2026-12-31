@@ -6,13 +6,12 @@ import { cn } from "@/lib/utils";
 
 interface DrawRuleProps {
   className?: string;
-  tone?: "ink" | "pine" | "rule";
+  tone?: "rule" | "strong" | "accent";
 }
 
-export function DrawRule({ className, tone = "ink" }: DrawRuleProps) {
+export function DrawRule({ className, tone = "rule" }: DrawRuleProps) {
   const { reduceMotion } = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
-  // Default fully drawn so SSR and restricted iframe contexts always render full hairlines.
   const [revealState, setRevealState] = useState<"visible" | "hidden">("visible");
 
   useEffect(() => {
@@ -52,8 +51,7 @@ export function DrawRule({ className, tone = "ink" }: DrawRuleProps) {
     };
 
     const checkInView = () => {
-      const top = node.getBoundingClientRect().top;
-      if (top <= window.innerHeight * 0.98) {
+      if (node.getBoundingClientRect().top <= window.innerHeight * 0.98) {
         show();
       }
     };
@@ -80,7 +78,11 @@ export function DrawRule({ className, tone = "ink" }: DrawRuleProps) {
   }, [reduceMotion]);
 
   const bgClass =
-    tone === "pine" ? "bg-pine" : tone === "rule" ? "bg-rule" : "bg-ink";
+    tone === "accent"
+      ? "bg-accent"
+      : tone === "strong"
+      ? "bg-white/25"
+      : "bg-white/12";
 
   return (
     <div

@@ -49,9 +49,7 @@ export function CommandFilterModal({
       lastFocusedRef.current = document.activeElement as HTMLElement | null;
       setQuery("");
       setActiveIndex(0);
-      const timer = window.requestAnimationFrame(() => {
-        inputRef.current?.focus();
-      });
+      const timer = window.requestAnimationFrame(() => inputRef.current?.focus());
       return () => window.cancelAnimationFrame(timer);
     }
     if (lastFocusedRef.current) {
@@ -68,7 +66,7 @@ export function CommandFilterModal({
         activeCategory === "All" || work.categories.includes(activeCategory);
       if (!categoryMatch) return false;
       if (!q) return true;
-      const haystack = [
+      return [
         work.index,
         work.title,
         work.domainTag,
@@ -78,8 +76,8 @@ export function CommandFilterModal({
         work.categories.join(" "),
       ]
         .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+        .toLowerCase()
+        .includes(q);
     }).map((work) => ({
       id: `work-${work.id}`,
       group: "Selected Works",
@@ -91,7 +89,7 @@ export function CommandFilterModal({
 
     const matchedExp: SearchResultItem[] = EXPERIENCES.filter((entry) => {
       if (!q) return activeCategory === "All";
-      const haystack = [
+      return [
         entry.index,
         entry.organization,
         entry.role,
@@ -101,8 +99,8 @@ export function CommandFilterModal({
         entry.tags.join(" "),
       ]
         .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+        .toLowerCase()
+        .includes(q);
     }).map((entry) => ({
       id: `exp-${entry.id}`,
       group: "Experience",
@@ -140,7 +138,6 @@ export function CommandFilterModal({
         onClose();
         return;
       }
-
       if (event.key === "ArrowDown") {
         event.preventDefault();
         setActiveIndex((prev) =>
@@ -148,7 +145,6 @@ export function CommandFilterModal({
         );
         return;
       }
-
       if (event.key === "ArrowUp") {
         event.preventDefault();
         setActiveIndex((prev) =>
@@ -158,7 +154,6 @@ export function CommandFilterModal({
         );
         return;
       }
-
       if (event.key === "Enter") {
         const target = event.target as HTMLElement | null;
         if (target?.tagName === "BUTTON" && target !== inputRef.current) return;
@@ -170,7 +165,6 @@ export function CommandFilterModal({
         }
         return;
       }
-
       if (event.key === "Tab" && dialogRef.current) {
         const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -215,7 +209,7 @@ export function CommandFilterModal({
 
   return (
     <div
-      className="backdrop-fade fixed inset-0 z-50 flex items-start justify-center bg-ink/45 px-4 pt-14 sm:pt-24"
+      className="backdrop-fade fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 sm:pt-24"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -226,34 +220,34 @@ export function CommandFilterModal({
         role="dialog"
         aria-modal="true"
         aria-label="Search and filter dossier"
-        className="modal-enter w-full max-w-2xl rounded-[2px] border border-ink bg-surface"
+        className="modal-enter w-full max-w-xl border border-white/20 bg-[#0d0d10]"
       >
-        <div className="flex items-center gap-3 border-b border-ink/20 px-4 py-3">
+        <div aria-hidden="true" className="h-[2px] w-full bg-accent" />
+
+        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter works, stacks, or experience..."
+            placeholder="Search works, stacks, or experience..."
             aria-label="Search portfolio dossier"
-            className="w-full bg-transparent font-sans text-[14px] text-ink placeholder:text-ink-muted/75 focus:outline-none"
+            className="w-full bg-transparent font-sans text-[14px] text-ink placeholder:text-ink-dim focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search dialog"
-            className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-rule bg-paper px-2 py-1 font-mono text-[10px] text-ink-muted hover:border-ink hover:text-ink"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase text-ink-muted hover:text-ink"
           >
             <span>ESC</span>
-            <X className="h-3 w-3" aria-hidden="true" />
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-rule bg-paper px-4 py-2.5">
-          <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-            Scope:
-          </span>
+        {/* Bare underlined category filter tabs */}
+        <div className="flex flex-wrap items-center gap-5 border-b border-white/10 px-4">
           {WORK_CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;
             return (
@@ -263,10 +257,10 @@ export function CommandFilterModal({
                 aria-pressed={isSelected}
                 onClick={() => onSelectCategory(category)}
                 className={cn(
-                  "rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors duration-150",
+                  "border-b py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors",
                   isSelected
-                    ? "border-pine bg-pine text-white"
-                    : "border-rule bg-surface text-ink-muted hover:border-ink hover:text-ink"
+                    ? "border-accent text-ink"
+                    : "border-transparent text-ink-muted hover:text-ink"
                 )}
               >
                 {category}
@@ -275,11 +269,11 @@ export function CommandFilterModal({
           })}
         </div>
 
-        <div className="max-h-[55vh] divide-y divide-rule overflow-y-auto">
+        <div className="max-h-[55vh] overflow-y-auto divide-y divide-white/8">
           {grouped.length === 0 ? (
             <div className="px-5 py-10 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                No matching dossier entries.
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                No matching entries.
               </p>
               <button
                 type="button"
@@ -287,7 +281,7 @@ export function CommandFilterModal({
                   setQuery("");
                   onSelectCategory("All");
                 }}
-                className="mt-3 rounded-[2px] border border-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:bg-paper"
+                className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-accent hover:underline"
               >
                 Reset filters
               </button>
@@ -295,7 +289,7 @@ export function CommandFilterModal({
           ) : (
             grouped.map((group) => (
               <div key={group.label}>
-                <p className="bg-paper/70 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                <p className="px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-dim">
                   {group.label}
                 </p>
                 <ul role="listbox" aria-label={group.label}>
@@ -311,36 +305,32 @@ export function CommandFilterModal({
                             onClose();
                           }}
                           className={cn(
-                            "flex w-full items-center justify-between gap-3 border-l-[3px] px-4 py-3 text-left transition-colors duration-150",
-                            isHighlighted
-                              ? "border-pine bg-paper"
-                              : "border-transparent bg-surface hover:bg-paper/60"
+                            "flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors",
+                            isHighlighted ? "bg-surface" : "hover:bg-surface/60"
                           )}
                         >
                           <div className="flex min-w-0 items-baseline gap-3">
                             <span
                               className={cn(
-                                "shrink-0 font-mono text-[11px] tabular-nums",
-                                isHighlighted ? "text-pine" : "text-ink-muted"
+                                "shrink-0 font-mono text-[10.5px] tabular-nums",
+                                isHighlighted ? "text-accent" : "text-ink-dim"
                               )}
                             >
                               {item.index}
                             </span>
                             <div className="min-w-0">
-                              <p className="truncate font-sans text-[14px] font-semibold text-ink">
+                              <p className="truncate font-display text-[14px] font-medium text-ink">
                                 {item.title}
                               </p>
-                              <p className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted">
+                              <p className="truncate font-mono text-[9.5px] uppercase tracking-[0.06em] text-ink-muted">
                                 {item.meta}
                               </p>
                             </div>
                           </div>
                           <ArrowRight
                             className={cn(
-                              "h-3.5 w-3.5 shrink-0 transition-transform duration-150",
-                              isHighlighted
-                                ? "translate-x-0.5 text-pine"
-                                : "text-ink-muted/50"
+                              "h-3.5 w-3.5 shrink-0",
+                              isHighlighted ? "text-accent" : "text-ink-dim"
                             )}
                             aria-hidden="true"
                           />
@@ -354,13 +344,9 @@ export function CommandFilterModal({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-paper px-4 py-2 font-mono text-[10px] text-ink-muted">
-          <div className="flex items-center gap-3">
-            <span>↑↓ Navigate</span>
-            <span>↵ Jump</span>
-            <span>Esc Close</span>
-          </div>
-          <span className="tabular-nums">{results.length} entries</span>
+        <div className="flex items-center justify-between border-t border-white/10 px-4 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-dim">
+          <span>↑↓ Navigate · ↵ Jump · Esc Close</span>
+          <span className="tabular-nums">{results.length}</span>
         </div>
       </div>
     </div>

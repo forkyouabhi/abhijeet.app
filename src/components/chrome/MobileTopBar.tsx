@@ -1,7 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { NAV_SECTIONS, PROFILE, type NavSection } from "@/data/portfolio";
+import { NAV_SECTIONS, type NavSection } from "@/data/portfolio";
 import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 import { cn } from "@/lib/utils";
 
@@ -21,62 +20,44 @@ export function MobileTopBar({
   const { reduceMotion, toggleReduceMotion } = useMotionPreference();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/20 bg-paper lg:hidden">
-      {/* Row 1: Identity & utility controls */}
-      <div className="flex items-center justify-between gap-2 px-4 py-2.5">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-canvas lg:hidden">
+      <div className="flex items-center justify-between px-4 py-2.5">
         <button
           type="button"
           onClick={() => onNavigate("home")}
-          className="flex min-w-0 items-center gap-2 text-left"
+          className="flex items-center gap-2 text-left"
         >
-          <span
-            aria-hidden="true"
-            className={cn(
-              "inline-block h-2.5 w-2.5 shrink-0 bg-pine",
-              !reduceMotion && "signal-blink"
-            )}
-          />
-          <span className="truncate font-mono text-[11px] font-semibold tracking-[0.12em] text-ink">
-            {PROFILE.handle}
+          <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-accent" />
+          <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-ink">
+            ABHIJEET.APP
           </span>
         </button>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.1em]">
           <button
             type="button"
             role="switch"
             aria-checked={reduceMotion}
             onClick={toggleReduceMotion}
             aria-label="Toggle reduce motion"
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.06em]",
-              reduceMotion
-                ? "border-amber bg-amber-soft text-amber"
-                : "border-pine/40 bg-pine-soft text-pine"
-            )}
+            className={reduceMotion ? "text-accent" : "text-ink-muted hover:text-ink"}
           >
-            <span>Motion</span>
-            <span className="font-semibold">{reduceMotion ? "OFF" : "ON"}</span>
+            Motion {reduceMotion ? "OFF" : "ON"}
           </button>
 
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Open search and filter modal"
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-ink/25 bg-surface px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-ink"
+            className="text-ink-muted hover:text-ink"
           >
-            <Search className="h-3 w-3" aria-hidden="true" />
-            <span>Filter</span>
+            Filter
           </button>
         </div>
       </div>
 
-      {/* Row 2: Compact indexed navigation */}
-      <nav
-        aria-label="Mobile dossier index"
-        className="border-t border-rule bg-surface"
-      >
-        <ul className="grid grid-cols-5 divide-x divide-rule">
+      <nav aria-label="Mobile dossier index" className="border-t border-white/10">
+        <ul className="grid grid-cols-5">
           {NAV_SECTIONS.map((section) => {
             const isActive = activeSection === section.id;
             return (
@@ -89,23 +70,16 @@ export function MobileTopBar({
                     onNavigate(section.id);
                   }}
                   className={cn(
-                    "flex flex-col items-center justify-center border-b-2 px-1 py-2 text-center",
+                    "flex items-center justify-center gap-1 border-b py-2 font-mono text-[10px] tabular-nums transition-colors",
                     isActive
-                      ? "border-pine bg-paper text-ink"
+                      ? "border-accent text-ink"
                       : "border-transparent text-ink-muted hover:text-ink"
                   )}
                 >
-                  <span
-                    className={cn(
-                      "font-mono text-[9px] leading-none tabular-nums",
-                      isActive ? "text-pine" : "text-ink-muted"
-                    )}
-                  >
+                  <span className={isActive ? "text-accent" : "text-ink-dim"}>
                     {section.index}
                   </span>
-                  <span className="mt-1 truncate font-sans text-[11px] font-medium leading-none">
-                    {section.shortLabel}
-                  </span>
+                  <span className="hidden sm:inline">{section.shortLabel}</span>
                 </a>
               </li>
             );
@@ -113,13 +87,10 @@ export function MobileTopBar({
         </ul>
       </nav>
 
-      {/* Horizontal scroll-progress hairline */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full overflow-hidden bg-transparent"
-      >
+      {/* Thin 1px Signal Orange scroll progress hairline */}
+      <div aria-hidden="true" className="h-px w-full overflow-hidden bg-transparent">
         <div
-          className="h-full w-full origin-left bg-pine"
+          className="h-full w-full origin-left bg-accent"
           style={{
             transform: `scaleX(${reduceMotion ? 0 : scrollProgress.toFixed(4)})`,
           }}

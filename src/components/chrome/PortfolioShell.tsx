@@ -20,11 +20,9 @@ export function PortfolioShell() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const rafRef = useRef<number | null>(null);
 
-  // Continuous RAF scroll-progress engine (disabled under reduceMotion)
   useEffect(() => {
     if (reduceMotion) {
       setScrollProgress(0);
-      document.documentElement.style.setProperty("--scroll-progress", "0");
       return;
     }
 
@@ -36,10 +34,6 @@ export function PortfolioShell() {
       );
       const next = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       setScrollProgress(next);
-      document.documentElement.style.setProperty(
-        "--scroll-progress",
-        next.toFixed(4)
-      );
     };
 
     const handleScroll = () => {
@@ -60,7 +54,6 @@ export function PortfolioShell() {
     };
   }, [reduceMotion]);
 
-  // Scroll-spy using IntersectionObserver across the 5 indexed sections.
   useEffect(() => {
     const sections = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
       (el): el is HTMLElement => el !== null
@@ -70,7 +63,6 @@ export function PortfolioShell() {
     }
 
     const ratios = new Map<string, number>();
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -94,9 +86,7 @@ export function PortfolioShell() {
             bestId = sec.id;
           }
         }
-        if (bestRatio > 0) {
-          setActiveSection(bestId);
-        }
+        if (bestRatio > 0) setActiveSection(bestId);
       },
       {
         rootMargin: "-15% 0px -35% 0px",
@@ -124,7 +114,6 @@ export function PortfolioShell() {
     };
   }, []);
 
-  // Global Ctrl/Cmd + K shortcut
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -158,11 +147,7 @@ export function PortfolioShell() {
 
   const handleJumpToWork = useCallback(
     (workId: string, category?: WorkCategory) => {
-      if (category) {
-        setActiveCategory(category);
-      } else {
-        setActiveCategory("All");
-      }
+      setActiveCategory(category ?? "All");
       setActiveSection("work");
       window.requestAnimationFrame(() => {
         scrollToElement(`work-${workId}`);
@@ -171,14 +156,11 @@ export function PortfolioShell() {
     [scrollToElement]
   );
 
-  const activeNav =
-    NAV_SECTIONS.find((s) => s.id === activeSection) ?? NAV_SECTIONS[0];
-
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-canvas text-ink">
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[2px] focus:border focus:border-ink focus:bg-pine focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.1em] focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.1em] focus:text-canvas"
       >
         Skip to 01 Work
       </a>
@@ -189,56 +171,29 @@ export function PortfolioShell() {
         onNavigate={handleNavigate}
         onOpenSearch={() => setSearchOpen(true)}
       />
-      <div aria-hidden="true" className="h-[88px] lg:hidden" />
+      <div aria-hidden="true" className="h-[72px] lg:hidden" />
 
-      <div className="flex w-full">
-        <IndexRail
-          activeSection={activeSection}
-          scrollProgress={scrollProgress}
-          onNavigate={handleNavigate}
+      <IndexRail
+        activeSection={activeSection}
+        scrollProgress={scrollProgress}
+        onNavigate={handleNavigate}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
+
+      <main className="min-w-0 lg:pl-[168px]">
+        <HeroSection
+          onExploreWork={() => handleNavigate("work")}
           onOpenSearch={() => setSearchOpen(true)}
         />
-
-        <main className="min-w-0 flex-1 lg:pl-[238px] xl:pl-[258px]">
-          {/* Desktop sticky telemetry header bar */}
-          <div
-            aria-hidden="true"
-            className="sticky top-0 z-20 hidden items-center justify-between border-b border-ink/20 bg-paper/95 px-8 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted lg:flex lg:px-12"
-          >
-            <span className="flex items-center gap-3">
-              <span className="text-pine font-semibold tabular-nums">
-                SEC {activeNav.index} / 04
-              </span>
-              <span className="text-rule">|</span>
-              <span>{activeNav.label}</span>
-            </span>
-            <span className="flex items-center gap-3 tabular-nums">
-              <span>
-                SCROLL {String(Math.round(scrollProgress * 100)).padStart(3, "0")}%
-              </span>
-              <span className="text-rule">|</span>
-              <span className={reduceMotion ? "text-amber" : "text-pine"}>
-                {reduceMotion ? "STATIC" : "KINETIC"}
-              </span>
-            </span>
-          </div>
-
-          <HeroSection
-            onExploreWork={() => handleNavigate("work")}
-            onOpenSearch={() => setSearchOpen(true)}
-            onJumpToWork={(workId) => handleJumpToWork(workId)}
-            scrollProgress={scrollProgress}
-          />
-          <SelectedWorksSection
-            activeCategory={activeCategory}
-            onSelectCategory={setActiveCategory}
-            onOpenSearch={() => setSearchOpen(true)}
-          />
-          <ExperienceSection />
-          <AboutSection />
-          <ContactSection onBackToTop={() => handleNavigate("home")} />
-        </main>
-      </div>
+        <SelectedWorksSection
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
+        <ExperienceSection />
+        <AboutSection />
+        <ContactSection onBackToTop={() => handleNavigate("home")} />
+      </main>
 
       <CommandFilterModal
         open={searchOpen}
